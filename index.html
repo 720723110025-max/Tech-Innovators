@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanyakumari Tourism - Official Portal | Where Three Oceans Meet</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: fadeInUp 1.5s;
+        }
+
+        /* Custom Buttons */
+        .btn-custom {
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 2s;
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+        }
+
+        .btn-primary-custom {
+            background-color: #FF6B35;
+            border: 2px solid #FF6B35;
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #e55a2b;
+            color: white;
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: white;
+            color: #333;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: #FF6B35;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Hotel Cards */
+        .hotel-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .hotel-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .price-tag {
+            background-color: #FF6B35;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .facility-icon {
+            color: #FF6B35;
+            margin-right: 5px;
+        }
+
+        .btn-book {
+            background-color: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-book:hover {
+            background-color: #e55a2b;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #FF6B35;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #FF6B35;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background-color: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #1A252F 100%);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #FF6B35;
+            padding-left: 5px;
+        }
+
+        .social-icons i {
+            font-size: 24px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons i:hover {
+            transform: translateY(-3px);
+            color: #FF6B35;
+        }
+
+        /* Quick Info Cards */
+        .quick-info {
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-card i {
+            font-size: 40px;
+            color: #FF6B35;
+            margin-bottom: 20px;
+        }
+
+        .info-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .nav-link:hover {
+            color: #FF6B35 !important;
+        }
+
+        .navbar .nav-link.active {
+            color: #FF6B35 !important;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .quick-info {
+                margin-top: -40px;
+            }
+            
+            .info-card {
+                margin-bottom: 20px;
+            }
+            
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">
+            <i class="fas fa-sun text-warning"></i> Kanyakumari Tourism
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#places">Places</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#hotels">Hotels</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#gallery">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <h1>Welcome to Kanyakumari</h1>
+        <p class="lead">Where the Arabian Sea, Bay of Bengal & Indian Ocean meet</p>
+        <div>
+            <a href="#places" class="btn-custom btn-primary-custom">
+                <i class="fas fa-map-marked-alt"></i> Explore Places
+            </a>
+            <a href="#hotels" class="btn-custom btn-outline-custom">
+                <i class="fas fa-hotel"></i> Book Stays
+            </a>
+            <a href="#contact" class="btn-custom btn-outline-custom">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Info Cards -->
+<div class="container quick-info">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="info-card">
+                <i class="fas fa-map-pin"></i>
+                <h4>Southern Tip of India</h4>
+                <p>Located at the confluence of three oceans</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card">
+                <i class="fas fa-sun"></i>
+                <h4>Best Time to Visit</h4>
+                <p>October to March - Pleasant weather (24°C - 32°C)</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="info-card">
+                <i class="fas fa-language"></i>
+                <h4>Languages Spoken</h4>
+                <p>Tamil, English, Malayalam, Hindi</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tourist Places Section -->
+<section id="places" class="container mt-5 pt-5">
+    <div class="section-title">
+        <h2>Must-Visit Places</h2>
+        <p>Discover the spiritual and natural beauty of Kanyakumari</p>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Place 1 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/753639/pexels-photo-753639.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Vivekananda Rock Memorial">
+                <div class="card-body">
+                    <h5 class="card-title">Vivekananda Rock Memorial</h5>
+                    <p class="card-text">A sacred monument built on a rock where Swami Vivekananda meditated in 1892.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 8:00 AM - 4:00 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> ₹50 (includes ferry)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Place 2 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/14781235/pexels-photo-14781235.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Thiruvalluvar Statue">
+                <div class="card-body">
+                    <h5 class="card-title">Thiruvalluvar Statue</h5>
+                    <p class="card-text">A 133-foot tall stone statue of the ancient Tamil poet and philosopher.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 8:00 AM - 6:00 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> ₹40 (includes ferry)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Place 3 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/4666855/pexels-photo-4666855.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Kumari Amman Temple">
+                <div class="card-body">
+                    <h5 class="card-title">Kumari Amman Temple</h5>
+                    <p class="card-text">Ancient temple dedicated to Goddess Kanyakumari. A sacred spiritual center.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 6:00 AM - 12:00 PM, 4:00 PM - 8:00 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> Free Entry</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Place 4 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Sunset Point">
+                <div class="card-body">
+                    <h5 class="card-title">Sunset Point</h5>
+                    <p class="card-text">Witness the spectacular sunset where three oceans meet.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 5:30 PM - 6:30 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> Free Entry</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Place 5 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/1620322/pexels-photo-1620322.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Gandhi Memorial">
+                <div class="card-body">
+                    <h5 class="card-title">Gandhi Memorial</h5>
+                    <p class="card-text">Built where Mahatma Gandhi's ashes were kept before immersion.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 7:00 AM - 7:00 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> Free Entry</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Place 6 -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card">
+                <img src="https://images.pexels.com/photos/1796737/pexels-photo-1796737.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Vattakottai Fort">
+                <div class="card-body">
+                    <h5 class="card-title">Vattakottai Fort</h5>
+                    <p class="card-text">An 18th-century seaside fort with stunning ocean views.</p>
+                    <p><i class="fas fa-clock facility-icon"></i> 9:00 AM - 5:00 PM</p>
+                    <p><i class="fas fa-ticket-alt facility-icon"></i> ₹20</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hotels Section -->
+<section id="hotels" class="container mt-5 pt-5">
+    <div class="section-title">
+        <h2>Accommodation</h2>
+        <p>Find your perfect stay with stunning ocean views</p>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Hotel 1 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Hotel Sea View" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Hotel Sea View</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Beach Road, Kanyakumari</p>
+                        <p><span class="price-tag">₹2,500 - ₹5,000</span> / night</p>
+                        <p>
+                            <i class="fas fa-wifi facility-icon"></i> WiFi | 
+                            <i class="fas fa-parking facility-icon"></i> Parking | 
+                            <i class="fas fa-utensils facility-icon"></i> Restaurant
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Hotel Sea View', '98765 43210')">
+                            <i class="fas fa-phone"></i> Call: 98765 43210
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hotel 2 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Temple Stay" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Temple Stay</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Near Temple, Kanyakumari</p>
+                        <p><span class="price-tag">₹1,500 - ₹2,500</span> / night</p>
+                        <p>
+                            <i class="fas fa-wifi facility-icon"></i> WiFi | 
+                            <i class="fas fa-utensils facility-icon"></i> Meals | 
+                            <i class="fas fa-shower facility-icon"></i> Hot Water
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Temple Stay', '98765 43211')">
+                            <i class="fas fa-phone"></i> Call: 98765 43211
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hotel 3 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sunset Resort" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Sunset Resort & Spa</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Sunset Point, Kanyakumari</p>
+                        <p><span class="price-tag">₹4,000 - ₹8,000</span> / night</p>
+                        <p>
+                            <i class="fas fa-wifi facility-icon"></i> WiFi | 
+                            <i class="fas fa-swimming-pool facility-icon"></i> Pool | 
+                            <i class="fas fa-spa facility-icon"></i> Spa
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Sunset Resort', '98765 43212')">
+                            <i class="fas fa-phone"></i> Call: 98765 43212
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hotel 4 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Budget Inn" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Budget Inn</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Main Road, Kanyakumari</p>
+                        <p><span class="price-tag">₹800 - ₹1,500</span> / night</p>
+                        <p>
+                            <i class="fas fa-wifi facility-icon"></i> WiFi | 
+                            <i class="fas fa-utensils facility-icon"></i> Breakfast | 
+                            <i class="fas fa-bus facility-icon"></i> Bus Stand
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Budget Inn', '98765 43213')">
+                            <i class="fas fa-phone"></i> Call: 98765 43213
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hotel 5 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/210604/pexels-photo-210604.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Ocean Pearl" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Hotel Ocean Pearl</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Beach Road, Kanyakumari</p>
+                        <p><span class="price-tag">₹3,000 - ₹6,000</span> / night</p>
+                        <p>
+                            <i class="fas fa-wifi facility-icon"></i> WiFi | 
+                            <i class="fas fa-utensils facility-icon"></i> Restaurant | 
+                            <i class="fas fa-coffee facility-icon"></i> Cafe
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Ocean Pearl', '98765 43214')">
+                            <i class="fas fa-phone"></i> Call: 98765 43214
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hotel 6 -->
+        <div class="col-md-6">
+            <div class="hotel-card">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tribal Homestay" class="img-fluid rounded" style="height: 150px; width: 100%; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-primary">Tribal Homestay</h4>
+                        <p><i class="fas fa-map-marker-alt facility-icon"></i> Near Forest, Kanyakumari</p>
+                        <p><span class="price-tag">₹1,000 - ₹2,000</span> / night</p>
+                        <p>
+                            <i class="fas fa-utensils facility-icon"></i> Local Food | 
+                            <i class="fas fa-leaf facility-icon"></i> Organic | 
+                            <i class="fas fa-hiking facility-icon"></i> Nature Walk
+                        </p>
+                        <button class="btn-book" onclick="bookHotel('Tribal Homestay', '98765 43215')">
+                            <i class="fas fa-phone"></i> Call: 98765 43215
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="container mt-5 pt-5">
+    <div class="section-title">
+        <h2>Photo Gallery</h2>
+        <p>Capturing the beauty of Kanyakumari</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Kanyakumari Sunset">
+                <div class="gallery-overlay">
+                    <h5>Magical Sunset</h5>
+                    <p>Where three oceans meet</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/14781235/pexels-photo-14781235.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Thiruvalluvar Statue">
+                <div class="gallery-overlay">
+                    <h5>Thiruvalluvar Statue</h5>
+                    <p>133-foot symbol of wisdom</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/753639/pexels-photo-753639.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vivekananda Rock">
+                <div class="gallery-overlay">
+                    <h5>Vivekananda Rock</h5>
+                    <p>Sacred meditation spot</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/4666855/pexels-photo-4666855.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Temple">
+                <div class="gallery-overlay">
+                    <h5>Kumari Amman Temple</h5>
+                    <p>Ancient spiritual center</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/1620322/pexels-photo-1620322.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gandhi Memorial">
+                <div class="gallery-overlay">
+                    <h5>Gandhi Memorial</h5>
+                    <p>Architectural tribute</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="gallery-item">
+                <img src="https://images.pexels.com/photos/1796737/pexels-photo-1796737.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beach">
+                <div class="gallery-overlay">
+                    <h5>Kanyakumari Beach</h5>
+                    <p>Golden sands, blue waters</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container mt-5 pt-5">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Plan your trip - Get information, book stays, ask anything!</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="contact-form">
+                <form id="bookingForm" onsubmit="return submitForm(event)">
+                    <h4 class="mb-4"><i class="fas fa-paper-plane text-primary"></i> Send Inquiry</h4>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">I'm interested in *</label>
+                        <select class="form-select" id="interest" required>
+                            <option value="">Select...</option>
+                            <option value="Hotel Booking">Hotel Booking</option>
+                            <option value="Tour Information">Tour Information</option>
+                            <option value="Package Inquiry">Package Inquiry</option>
+                            <option value="General Question">General Question</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Your Message *</label>
+                        <textarea class="form-control" id="message" rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Inquiry
+                    </button>
+                </form>
+                
+                <div id="formSuccess" class="alert alert-success mt-4" style="display: none;">
+                    <i class="fas fa-check-circle"></i> Thank you! Your inquiry has been sent.
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="contact-form">
+                <h4 class="mb-4"><i class="fas fa-info-circle text-primary"></i> Contact Information</h4>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-map-pin text-primary me-2"></i> Address</h5>
+                    <p>District Tourism Office, Beach Road,<br>Kanyakumari - 629702, Tamil Nadu</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-phone-alt text-primary me-2"></i> Phone</h5>
+                    <p>Tourism Office: 04652-123456<br>Toll Free: 1800-123-4567</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-envelope text-primary me-2"></i> Email</h5>
+                    <p>info@kanyakumaritourism.in</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-clock text-primary me-2"></i> Office Hours</h5>
+                    <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Map -->
+            <div class="mt-4">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.560449424735!2d77.53716997480464!3d8.08827099193502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04ed4c72fc612f%3A0xe75cf043e1c0d580!2sKanyakumari%20Beach!5e0!3m2!1sen!2sin!4v1709123456789" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h4><i class="fas fa-sun text-warning me-2"></i>Kanyakumari Tourism</h4>
+                <p>Official tourism information portal for Kanyakumari. Helping travelers discover the beauty of India's southern tip since 2025.</p>
+            </div>
+            
+            <div class="col-md-2">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#places"><i class="fas fa-chevron-right me-2"></i>Places</a></li>
+                    <li class="mb-2"><a href="#hotels"><i class="fas fa-chevron-right me-2"></i>Hotels</a></li>
+                    <li class="mb-2"><a href="#gallery"><i class="fas fa-chevron-right me-2"></i>Gallery</a></li>
+                    <li class="mb-2"><a href="#contact"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-md-3">
+                <h5>Support</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>FAQ</a></li>
+                    <li class="mb-2"><a href="#"><i class="fas fa-chevron-right me-2"></i>Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-md-3">
+                <h5>Newsletter</h5>
+                <p>Get travel tips and offers</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Your Email">
+                    <button class="btn btn-primary-custom" type="button" onclick="alert('Thank you for subscribing!')">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="bg-white mt-4">
+        
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-0">© 2025 Kanyakumari Tourism Portal. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0">Made with <i class="fas fa-heart text-danger"></i> for Kanyakumari</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    function bookHotel(hotelName, phoneNumber) {
+        alert(`📍 To book ${hotelName}, please call 📞 ${phoneNumber}`);
+        
+        document.getElementById('interest').value = 'Hotel Booking';
+        document.getElementById('message').value = `I'm interested in booking ${hotelName}.`;
+        
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function submitForm(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        
+        if (!name || !email) {
+            alert('❌ Please fill all required fields!');
+            return false;
+        }
+        
+        document.getElementById('formSuccess').style.display = 'block';
+        document.getElementById('formSuccess').innerHTML = '<i class="fas fa-check-circle"></i> Thank you ' + name + '! Your inquiry has been sent.';
+        
+        document.getElementById('bookingForm').reset();
+        
+        setTimeout(() => {
+            document.getElementById('formSuccess').style.display = 'none';
+        }, 5000);
+        
+        return false;
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
