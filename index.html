@@ -115,7 +115,8 @@
         .card-img-top {
             height: auto;
             aspect-ratio: 4 / 3;
-            object-fit: cover;
+            object-fit: contain;
+            background-color: #eef1f4;
             display: block;
         }
 
@@ -190,7 +191,8 @@
             width: 100%;
             height: auto;
             aspect-ratio: 4 / 3;
-            object-fit: cover;
+            object-fit: contain;
+            background-color: #17212b;
             transition: all 0.5s ease;
         }
 
@@ -212,6 +214,38 @@
 
         .gallery-item:hover .gallery-overlay {
             transform: translateY(0);
+        }
+
+        .gallery-item:focus-visible {
+            outline: 3px solid #FF6B35;
+            outline-offset: 4px;
+        }
+
+        .gallery-detail-image {
+            display: block;
+            width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            background: #17212b;
+            border-radius: 12px;
+        }
+
+        .gallery-detail-copy {
+            padding: 18px;
+            border-radius: 12px;
+            background: #f8f9fa;
+        }
+
+        .gallery-detail-copy h3 {
+            color: #FF6B35;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .gallery-detail-copy p {
+            margin-bottom: 0;
+            line-height: 1.65;
         }
 
         .section-title {
@@ -875,7 +909,7 @@
 
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Magical Sunset details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Kanyakumari_IMG_20190320_175551.jpg" alt="Kanyakumari Sunset" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Magical Sunset</h5>
@@ -885,7 +919,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Thiruvalluvar Statue details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Thiruvalluvar_Statue_at_Kanyakumari_02.jpg" alt="Thiruvalluvar Statue" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Thiruvalluvar Statue</h5>
@@ -895,7 +929,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Vivekananda Rock details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Vivekananda_Rock_Memorial%2C_Kanyakumari%2C_India_2.jpg" alt="Vivekananda Rock" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Vivekananda Rock</h5>
@@ -905,7 +939,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Kumari Amman Temple details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Kanyakumari_Bhagavathy_Amman.jpg" alt="Temple" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Kumari Amman Temple</h5>
@@ -915,7 +949,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Gandhi Memorial details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Kanyakumari_Monumento_a_Gandhi.JPG" alt="Gandhi Memorial" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Gandhi Memorial</h5>
@@ -925,7 +959,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="gallery-item">
+            <div class="gallery-item" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Kanyakumari Beach details">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Kanyakumari_Beach.jpg" alt="Beach" loading="lazy">
                 <div class="gallery-overlay">
                     <h5>Kanyakumari Beach</h5>
@@ -935,6 +969,28 @@
         </div>
     </div>
 </section>
+
+<div class="modal fade" id="galleryDetailModal" tabindex="-1" aria-labelledby="galleryDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4">
+            <div class="modal-header">
+                <h2 class="modal-title fs-4" id="galleryDetailTitle"></h2>
+                <button type="button" class="btn-close" id="galleryDetailClose" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img class="gallery-detail-image mb-4" id="galleryDetailImage" src="" alt="">
+                <div class="gallery-detail-copy mb-3">
+                    <h3>English</h3>
+                    <p id="galleryDetailEnglish" lang="en"></p>
+                </div>
+                <div class="gallery-detail-copy">
+                    <h3 lang="ta">தமிழ்</h3>
+                    <p id="galleryDetailTamil" lang="ta"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Contact Section -->
 <section id="contact" class="container mt-5 pt-5">
@@ -1151,6 +1207,67 @@
                 const menu = document.getElementById('navbarNav');
                 if (window.bootstrap && menu.classList.contains('show')) {
                     bootstrap.Collapse.getOrCreateInstance(menu).hide();
+                }
+            });
+        });
+
+        const galleryDescriptions = {
+            'Kanyakumari Sunset': {
+                english: 'Kanyakumari is known for sunrise and sunset views at the meeting point of the Arabian Sea, the Bay of Bengal, and the Indian Ocean.',
+                tamil: 'அரபிக்கடல், வங்காள விரிகுடா மற்றும் இந்தியப் பெருங்கடல் சங்கமிக்கும் கன்னியாகுமரி, சூரிய உதயம் மற்றும் அஸ்தமனக் காட்சிகளுக்குப் புகழ்பெற்றது.'
+            },
+            'Thiruvalluvar Statue': {
+                english: 'This 133-foot statue honors the Tamil poet Thiruvalluvar and his enduring work, the Thirukkural.',
+                tamil: '133 அடி உயரமுள்ள இந்தச் சிலை, தமிழ்ப் புலவர் திருவள்ளுவரையும் அவரது அழியாப் படைப்பான திருக்குறளையும் போற்றுகிறது.'
+            },
+            'Vivekananda Rock': {
+                english: 'The Vivekananda Rock Memorial stands on an offshore rock where Swami Vivekananda is believed to have meditated in 1892.',
+                tamil: '1892-ஆம் ஆண்டு சுவாமி விவேகானந்தர் தியானம் செய்ததாகக் கருதப்படும் கடல்பாறையில் விவேகானந்தர் பாறை நினைவகம் அமைந்துள்ளது.'
+            },
+            'Temple': {
+                english: 'Kumari Amman Temple is a historic seaside shrine dedicated to Goddess Kanyakumari and an important local place of worship.',
+                tamil: 'குமரி அம்மன் கோவில், கன்னியாகுமரி அம்மனுக்கு அர்ப்பணிக்கப்பட்ட வரலாற்றுச் சிறப்புமிக்க கடற்கரைக் கோவிலும் முக்கிய வழிபாட்டுத் தலமுமாகும்.'
+            },
+            'Gandhi Memorial': {
+                english: 'The Gandhi Memorial commemorates Mahatma Gandhi. His ashes were kept here before immersion in the sea.',
+                tamil: 'மகாத்மா காந்தியின் நினைவாக இந்த நினைவகம் அமைக்கப்பட்டுள்ளது. கடலில் கரைக்கும் முன்பு அவரது அஸ்தி இங்கு வைக்கப்பட்டிருந்தது.'
+            },
+            'Beach': {
+                english: 'Kanyakumari Beach offers views of the rocky shoreline and the meeting of three seas, with memorable sunrise and sunset scenes.',
+                tamil: 'பாறைகள் நிறைந்த கடற்கரையையும் மூன்று கடல்கள் சங்கமிக்கும் காட்சியையும் காணும் கன்னியாகுமரி கடற்கரை, அழகிய சூரிய உதயம் மற்றும் அஸ்தமனக் காட்சிகளுக்கும் பெயர் பெற்றது.'
+            }
+        };
+
+        const galleryModalElement = document.getElementById('galleryDetailModal');
+        const galleryModal = bootstrap.Modal.getOrCreateInstance(galleryModalElement);
+        document.getElementById('galleryDetailClose').addEventListener('click', function() {
+            galleryModal.hide();
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            const openGalleryDetails = function() {
+                const image = item.querySelector('img');
+                const title = item.querySelector('.gallery-overlay h5').textContent.trim();
+                const description = galleryDescriptions[image.alt];
+
+                if (!description) {
+                    return;
+                }
+
+                document.getElementById('galleryDetailTitle').textContent = title;
+                const detailImage = document.getElementById('galleryDetailImage');
+                detailImage.src = image.currentSrc || image.src;
+                detailImage.alt = image.alt;
+                document.getElementById('galleryDetailEnglish').textContent = description.english;
+                document.getElementById('galleryDetailTamil').textContent = description.tamil;
+                galleryModal.show();
+            };
+
+            item.addEventListener('click', openGalleryDetails);
+            item.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openGalleryDetails();
                 }
             });
         });
